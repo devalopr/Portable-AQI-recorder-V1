@@ -233,18 +233,20 @@ static void drawStatusChip(int x, int y, const char *label, bool active,
   tft.setTextDatum(TL_DATUM);
 }
 
-static void drawBatteryChip(int x, int y, int percent) {
+static void drawBatteryChip(int x, int y, int percent, bool charging) {
   char buf[8];
-  // Battery % arrives as PWM from the battery board; "--" without it (e.g. USB power only).
+  // Battery % comes from the battery board over I2C; "--" without it (e.g. USB power only).
   if (percent < 0) snprintf(buf, sizeof(buf), "--");
   else snprintf(buf, sizeof(buf), "%d", percent);
+  // Green while charging, white otherwise.
+  uint16_t fill = charging ? C_GOOD : C_CARD;
 
-  tft.fillRoundRect(x, y, 42, 22, 4, C_CARD);
+  tft.fillRoundRect(x, y, 42, 22, 4, fill);
   tft.drawRoundRect(x, y, 42, 22, 4, C_BORDER);
   tft.fillRoundRect(x - 3, y + 7, 4, 8, 2, C_BORDER);
 
   tft.setFreeFont(&RubikBold12);
-  tft.setTextColor(C_TEXT_DARK, C_CARD);
+  tft.setTextColor(C_TEXT_DARK, fill);
   tft.setTextDatum(MC_DATUM);
   tft.drawString(buf, x + 21, y + 12);
   tft.setTextDatum(TL_DATUM);
@@ -394,7 +396,8 @@ static const char *aqiCategoryShort(uint16_t aqi) {
 }
 
 static void drawHeader(const SensorSample &sample, DataField cursor,
-                       bool recording, bool bleConnected, int batteryPercent) {
+                       bool recording, bool bleConnected, int batteryPercent,
+                       bool batteryCharging) {
   uint16_t aqiVal = displayIntValue(sample, DataField::AQI);
   uint16_t bg = aqiColor(aqiVal);
   char buf[8];
@@ -414,7 +417,7 @@ static void drawHeader(const SensorSample &sample, DataField cursor,
 
   drawStatusChip(184, 10, "REC", recording, C_REC_RED);
   drawStatusChip(184, 35, "BLE", bleConnected, C_BLE_BLUE);
-  drawBatteryChip(184, 60, batteryPercent);
+  drawBatteryChip(184, 60, batteryPercent, batteryCharging);
 }
 
 static void drawPmRow(int y, const char *label, uint16_t value,
@@ -505,10 +508,11 @@ static uint16_t lastAqiValue = 0xFFFF;
 static bool lastRecording = false;
 static bool lastBleConnected = false;
 static int lastBattery = -2;
+static bool lastCharging = false;
 
 void display_home(const SensorSample &current, DataField cursor,
                   bool recording, bool bleConnected, bool hasCo2, bool hasNox,
-                  bool hasEnvironment, int batteryPercent) {
+                  bool hasEnvironment, int batteryPercent, bool batteryCharging) {
   static SensorSample previous{};
   DataField oldCursor = lastCursorField;
   bool modeChanged = (lastScreenMode != ScreenMode::HOME);
@@ -521,7 +525,7 @@ void display_home(const SensorSample &current, DataField cursor,
   bool cursorChanged = (cursor != lastCursorField);
   bool aqiChanged = (displayIntValue(current, DataField::AQI) != lastAqiValue);
   bool statusChanged = (recording != lastRecording || bleConnected != lastBleConnected ||
-                        batteryPercent != lastBattery);
+                        batteryPercent != lastBattery || batteryCharging != lastCharging);
 
   if (!modeChanged && !dataChanged && !cursorChanged && !statusChanged && !aqiChanged) {
     return; // Nothing to update
@@ -533,12 +537,13 @@ void display_home(const SensorSample &current, DataField cursor,
   lastRecording = recording;
   lastBleConnected = bleConnected;
   lastBattery = batteryPercent;
+  lastCharging = batteryCharging;
 
   auto selectionChanged = [&](DataField field) {
     return cursorChanged && (cursor == field || oldCursor == field);
   };
   if (modeChanged || aqiChanged || statusChanged || selectionChanged(DataField::AQI))
-    drawHeader(current, cursor, recording, bleConnected, batteryPercent);
+    drawHeader(current, cursor, recording, bleConnected, batteryPercent, batteryCharging);
   if (modeChanged || aqiChanged || current.pm1p0 != previous.pm1p0 ||
       current.pm2p5 != previous.pm2p5 || current.pm4p0 != previous.pm4p0 ||
       current.pm10p0 != previous.pm10p0 ||

@@ -8,7 +8,7 @@
  * - Three buttons: LEFT/RIGHT move the selection, OK opens/closes a chart,
  *   holding OK starts/stops recording. OK on the gear cycles the backlight brightness.
  * - Streams samples over BLE (same service as V2, so the V2 web app works).
- * - Reads battery % from the battery board (PWM on J2 -> GPIO21).
+ * - Reads battery %, voltage and charging state from the battery board over I2C (J2, slave 0x2E).
  * - Logs over native USB (the same USB-C port used for programming).
  */
 
@@ -17,7 +17,7 @@
 #include <Preferences.h>
 #include <Wire.h>
 
-#include "BatteryPwmReader.h"
+#include "battery_link.h"
 #include "buttons.h"
 #include "data_buffer.h"
 #include "display.h"
@@ -29,7 +29,7 @@
 
 static constexpr uint8_t PIN_I2C_SDA = 0;
 static constexpr uint8_t PIN_I2C_SCL = 1;
-static constexpr uint8_t PIN_BAT_PWM = 21;   // through R34; R33 pull-up. Never start UART0 TX here.
+// GPIO21 enables the battery I2C link on J2 (battery_link.cpp). Never start UART0 TX there.
 // Display (DC 10, CS 4, SCK 5, MOSI 6, RST 7) is set in platformio.ini; backlight GPIO3 in display.cpp.
 // GPIO20 is the e-paper BUSY input on J6 (e-paper builds only; not used by this TFT firmware).
 
@@ -60,6 +60,7 @@ static uint8_t brightnessIndex = 0;
 static Preferences prefs;
 
 static int batteryPercent = -1;
+static bool batteryCharging = false;
 
 // ---------------------------------------------------------------------------
 //  US EPA AQI (unchanged from V2)
@@ -143,10 +144,11 @@ static void updateWebBleStatus() {
   char status[192];
   snprintf(status, sizeof(status),
            "{\"name\":\"Portable AQI Recorder\",\"board\":\"V3\",\"sensor\":\"%s\",\"co2\":\"%s\","
-           "\"battery\":%d,\"recording\":%s,\"samples\":%u,\"capacity\":%u}",
+           "\"battery\":%d,\"batteryMv\":%u,\"charging\":%s,\"recording\":%s,\"samples\":%u,\"capacity\":%u}",
            sensors_pm_name(),
            sensors_has_scd4x() ? sensors_scd_name() : (sensors_has_co2() ? sensors_pm_name() : "none"),
-           batteryPercent,
+           batteryPercent, battery_link_connected() ? (unsigned)battery_link_state().batteryMv : 0u,
+           batteryCharging ? "true" : "false",
            dataBuffer.isRecording() ? "true" : "false", (unsigned)dataBuffer.getCount(),
            (unsigned)dataBuffer.getCapacity());
   statusCharacteristic->setValue((const uint8_t *)status, strlen(status));
@@ -206,11 +208,12 @@ static uint16_t scaledU16(float v, float scale) {
   return x >= 65535.0f ? 65535 : (uint16_t)x;
 }
 
-static void measureAndReport() {
+// Returns false when a fitted particulate sensor did not answer.
+static bool measureAndReport() {
   Reading r;
   bool fresh = sensors_read(r);
   latestSample.co2 = r.co2Ppm;          // CO2 may update even when the PM read didn't
-  if (!fresh) return;
+  if (!fresh) return sensors_pm_type() == PmSensor::NONE;
 
   int aqi = max(aqiFromPM25(r.pm2p5), aqiFromPM10(r.pm10p0));
   latestSample.pm1p0       = scaledU16(r.pm1p0, 10.0f);
@@ -232,13 +235,15 @@ static void measureAndReport() {
     Serial.printf("  RH %.1f%%  T %.1fC  VOC %.0f", r.humidity, r.temperature, r.vocIndex);
   if (sensors_has_nox()) Serial.printf("  NOx %.0f", r.noxIndex);
   if (sensors_has_co2()) Serial.printf("  CO2 %u ppm", r.co2Ppm);
-  if (batteryPercent >= 0) Serial.printf("  BAT %d%%", batteryPercent);
+  if (batteryPercent >= 0) Serial.printf("  BAT %d%%%s", batteryPercent, batteryCharging ? " charging" : "");
   Serial.printf("  | AQI %d [%s]\n", aqi, aqiCategory(aqi));
+  return true;
 }
 
-static void updateBattery() {
-  unsigned percent;
-  batteryPercent = BatteryPwmReader::read(percent) ? (int)percent : -1;
+static void updateBattery(bool sensorBusOk) {
+  battery_link_poll(sensorBusOk);
+  batteryPercent = battery_link_percent();
+  batteryCharging = battery_link_connected() && battery_link_state().charging();
 }
 
 // ---------------------------------------------------------------------------
@@ -329,7 +334,8 @@ static void updateDisplay() {
   lastDisplayUpdateMs = now;
   if (screenMode == ScreenMode::HOME) {
     display_home(latestSample, cursorField, dataBuffer.isRecording(), bleConnected,
-                 sensors_has_co2(), sensors_has_nox(), sensors_has_environment(), batteryPercent);
+                 sensors_has_co2(), sensors_has_nox(), sensors_has_environment(), batteryPercent,
+                 batteryCharging);
   } else {
     display_chart(dataBuffer, cursorField, latestSample);
   }
@@ -340,7 +346,8 @@ static void updateDisplay() {
 // ---------------------------------------------------------------------------
 
 void setup() {
-  Serial.begin(115200);   // native USB CDC on J1
+  battery_link_begin(Wire);   // first: keeps the battery board off the sensor bus until it answers
+  Serial.begin(115200);       // native USB CDC on J1
   unsigned long waitStart = millis();
   while (!Serial && millis() - waitStart < 1500) delay(10);   // don't block without a host
 
@@ -352,8 +359,6 @@ void setup() {
   display_begin();
   prefs.begin("aqi", false);
   setBrightnessIndex(prefs.getUChar("bright", 0));
-
-  BatteryPwmReader::begin(PIN_BAT_PWM);
 
   // ~64 KB of history: 2700 samples x 24 bytes = 45 min at 1 Hz.
   if (!dataBuffer.begin(2700)) Serial.println("ERROR: data buffer allocation failed.");
@@ -369,8 +374,8 @@ void setup() {
 void loop() {
   if (millis() - lastMeasurementMs >= MEASUREMENT_INTERVAL_MS) {
     lastMeasurementMs = millis();
-    updateBattery();
-    measureAndReport();
+    bool sensorBusOk = measureAndReport();
+    updateBattery(sensorBusOk);
   }
   handleButtons();
   updateDisplay();

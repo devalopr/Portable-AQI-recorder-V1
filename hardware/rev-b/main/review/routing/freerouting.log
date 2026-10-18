@@ -1,56 +1,65 @@
-2026-09-28 17:53:07.257 INFO   Freerouting v2.4.1 (build-date: 2026-09-03)
+2026-10-11 18:01:59.391 INFO   Freerouting v2.4.1 (build-date: 2026-09-03)
 WARNING: Final field userProfileSettings in class app.freerouting.settings.GlobalSettings has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @481a15ff (file:/Users/devalopr/Applications/freerouting/freerouting-2.4.1.jar)
 WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
 WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
-2026-09-28 17:53:08.647 INFO   [39836E\0FE70C] Loading board file 'AQI_Main.dsn'...
-2026-09-28 17:53:08.708 INFO   [39836E\0FE70C] Job '39836E\0FE70C' started at 2026-09-28T12:23:08.708623Z.
-2026-09-28 17:53:08.929 INFO   [39836E\0FE70C] Fanout stage started on board 'f71980bbddfdc3d0f037dd5f2de0d6a5' with 140 of 257 SMD pins needing fanout (93 already connected, 24 netless).
-2026-09-28 17:53:10.133 INFO   [39836E\0FE70C] Fanout pass #1 on board 'fccd0d4423343d7aa91899659030568c' completed in 1.00 seconds with 109 SMD pins fanouted, 2 not routed, 0 insert errors, +49 extra vias (0 SMD pins still to check in pass, ripup costs=100).
-2026-09-28 17:53:10.649 INFO   [39836E\0FE70C] Fanout pass #2 on board 'f0d0e071e8f90603baf65432e056ab32' completed in 0.51 seconds with 19 SMD pins fanouted, 2 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=200).
-2026-09-28 17:53:11.110 INFO   [39836E\0FE70C] Fanout pass #3 on board '4f1f2cf0db738bd32c1441480644ba59' completed in 0.45 seconds with 14 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
-2026-09-28 17:53:11.556 INFO   [39836E\0FE70C] Fanout pass #4 on board '85185723c406ff4bb54dcb269f12bf97' completed in 0.44 seconds with 12 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
-2026-09-28 17:53:12.015 INFO   [39836E\0FE70C] Fanout pass #5 on board 'bc5fdefe9a20b4aca78c22c9f5e38b57' completed in 0.45 seconds with 12 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
-2026-09-28 17:53:12.450 INFO   [39836E\0FE70C] Fanout pass #6 on board '15973476d0e4b144a82fbd49fb05d227' completed in 0.43 seconds with 12 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
-2026-09-28 17:53:12.876 INFO   [39836E\0FE70C] Fanout pass #7 on board '31fc17a00078bfa131725ca431f63b8e' completed in 0.42 seconds with 12 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
-2026-09-28 17:53:12.876 INFO   Fanout stopped after 7 passes: no progress for 3 consecutive passes.
-2026-09-28 17:53:12.981 INFO   [39836E\0FE70C] Fanout stage completed: started with 233 total SMD pins, completed in 3.86 seconds, escaped pins: 206/233 (88.4%), using 4.15 total CPU seconds, 60.55 GB total allocated, and 1262.8 MB peak heap usage.
-2026-09-28 17:53:12.986 INFO   [39836E\0FE70C] Auto-routing stage started on board '31fc17a00078bfa131725ca431f63b8e' for 52 unrouted items.
-2026-09-28 17:53:16.590 INFO   [39836E\0FE70C] Auto-routing pass #1 on board '31fc17a00078bfa131725ca431f63b8e' was completed in 3.36 seconds with score 823.40 (19 unrouted and 71 violations), using 6.91 CPU seconds and the job allocated 97.59 GB of memory so far.
-2026-09-28 17:53:18.551 INFO   [39836E\0FE70C] Auto-routing pass #2 on board '0a17e1535849dfc194c336c2ad3b35d7' was completed in 1.71 seconds with score 865.95 (11 unrouted and 71 violations), using 8.90 CPU seconds and the job allocated 128.20 GB of memory so far.
-2026-09-28 17:53:20.034 INFO   [39836E\0FE70C] Auto-routing pass #3 on board '88ceb851f650d9059b648fe926df893b' was completed in 1.23 seconds with score 871.27 (10 unrouted and 71 violations), using 10.88 CPU seconds and the job allocated 157.04 GB of memory so far.
-2026-09-28 17:53:21.425 INFO   [39836E\0FE70C] Auto-routing pass #4 on board '10134554bfd8a87c3dd706f3b85964eb' was completed in 1.14 seconds with score 871.27 (10 unrouted and 71 violations), using 11.87 CPU seconds and the job allocated 172.73 GB of memory so far.
-2026-09-28 17:53:22.830 INFO   [39836E\0FE70C] Auto-routing pass #5 on board '50552ff9afe69ed1415936d21df62293' was completed in 1.15 seconds with score 871.27 (10 unrouted and 71 violations), using 13.84 CPU seconds and the job allocated 201.96 GB of memory so far.
-2026-09-28 17:53:24.265 INFO   [39836E\0FE70C] Auto-routing pass #6 on board '295d65068d2d2ab62d531308e1649ab4' was completed in 1.18 seconds with score 871.27 (10 unrouted and 71 violations), using 14.83 CPU seconds and the job allocated 216.78 GB of memory so far.
-2026-09-28 17:53:25.752 INFO   [39836E\0FE70C] Auto-routing pass #7 on board 'd3451ed8df38db49d0f897f7ebe0812e' was completed in 1.23 seconds with score 876.59 (9 unrouted and 71 violations), using 15.82 CPU seconds and the job allocated 232.37 GB of memory so far.
-2026-09-28 17:53:27.275 INFO   [39836E\0FE70C] Auto-routing pass #8 on board '8d0a7dbd550e72eb2b5765c7a4ab73ed' was completed in 1.27 seconds with score 876.59 (9 unrouted and 71 violations), using 17.79 CPU seconds and the job allocated 260.07 GB of memory so far.
-2026-09-28 17:53:28.616 INFO   [39836E\0FE70C] Auto-routing pass #9 on board '8d0a7dbd550e72eb2b5765c7a4ab73ed' was completed in 1.21 seconds with score 881.90 (8 unrouted and 71 violations), using 18.77 CPU seconds and the job allocated 275.28 GB of memory so far.
-2026-09-28 17:53:29.877 INFO   [39836E\0FE70C] Auto-routing pass #10 on board '96ed0065373c3e13d264e7284b4180d5' was completed in 0.97 seconds with score 876.59 (9 unrouted and 71 violations), using 20.74 CPU seconds and the job allocated 304.26 GB of memory so far.
-2026-09-28 17:53:31.256 INFO   [39836E\0FE70C] Auto-routing pass #11 on board 'd33be2d30f97e790a3023c5b308cb18b' was completed in 1.12 seconds with score 876.59 (9 unrouted and 71 violations), using 21.72 CPU seconds and the job allocated 319.21 GB of memory so far.
-2026-09-28 17:53:32.775 INFO   [39836E\0FE70C] Auto-routing pass #12 on board '96ed0065373c3e13d264e7284b4180d5' was completed in 0.00 seconds with score 881.90 (8 unrouted and 71 violations), using 22.71 CPU seconds and the job allocated 334.79 GB of memory so far.
-2026-09-28 17:53:33.936 INFO   [39836E\0FE70C] Auto-routing pass #13 on board '96ed0065373c3e13d264e7284b4180d5' was completed in 1.03 seconds with score 876.59 (9 unrouted and 71 violations), using 24.67 CPU seconds and the job allocated 363.67 GB of memory so far.
-2026-09-28 17:53:35.180 INFO   [39836E\0FE70C] Auto-routing pass #14 on board 'd33be2d30f97e790a3023c5b308cb18b' was completed in 1.11 seconds with score 876.59 (9 unrouted and 71 violations), using 25.65 CPU seconds and the job allocated 378.00 GB of memory so far.
-2026-09-28 17:53:36.708 INFO   [39836E\0FE70C] Auto-routing pass #15 on board 'd11c8d8709b71d0fcca7d2ade71b61e9' was completed in 1.13 seconds with score 881.91 (8 unrouted and 71 violations), using 26.64 CPU seconds and the job allocated 394.63 GB of memory so far.
-2026-09-28 17:53:37.870 INFO   [39836E\0FE70C] Auto-routing pass #16 on board '6da8bded3e4b2d5bde6da7384393940a' was completed in 0.91 seconds with score 881.91 (8 unrouted and 71 violations), using 28.61 CPU seconds and the job allocated 424.09 GB of memory so far.
-2026-09-28 17:53:38.906 INFO   [39836E\0FE70C] Auto-routing pass #17 on board '6da8bded3e4b2d5bde6da7384393940a' was completed in 0.91 seconds with score 881.91 (8 unrouted and 71 violations), using 29.59 CPU seconds and the job allocated 439.58 GB of memory so far.
-2026-09-28 17:53:39.943 INFO   [39836E\0FE70C] Auto-routing pass #18 on board '6da8bded3e4b2d5bde6da7384393940a' was completed in 0.90 seconds with score 881.91 (8 unrouted and 71 violations), using 30.58 CPU seconds and the job allocated 455.11 GB of memory so far.
-2026-09-28 17:53:40.981 INFO   [39836E\0FE70C] Auto-routing pass #19 on board '6da8bded3e4b2d5bde6da7384393940a' was completed in 0.91 seconds with score 881.91 (8 unrouted and 71 violations), using 31.56 CPU seconds and the job allocated 470.74 GB of memory so far.
-2026-09-28 17:53:40.993 INFO   [39836E\0FE70C] The router's best score (881.90) has not improved by more than 0.5 points since pass #9. Stopping the auto-router after 19 passes (8 items still unconnected).
+2026-10-11 18:02:00.784 INFO   [621423\E57ABC] Loading board file 'AQI_Main.dsn'...
+2026-10-11 18:02:00.855 INFO   [621423\E57ABC] Job '621423\E57ABC' started at 2026-10-11T12:32:00.855609Z.
+2026-10-11 18:02:01.076 INFO   New version available: v2.5.0
+2026-10-11 18:02:01.086 INFO   [621423\E57ABC] Fanout stage started on board '730359a14500f8fd8edb96faed0faf8e' with 145 of 263 SMD pins needing fanout (94 already connected, 24 netless).
+2026-10-11 18:02:02.343 INFO   [621423\E57ABC] Fanout pass #1 on board '7117041e0aa6e43decf410c28cbaa768' completed in 1.05 seconds with 115 SMD pins fanouted, 2 not routed, 0 insert errors, +50 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-10-11 18:02:02.879 INFO   [621423\E57ABC] Fanout pass #2 on board '68f5321f174ed35ec3d97df33fb84004' completed in 0.52 seconds with 24 SMD pins fanouted, 2 not routed, 0 insert errors, +5 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-10-11 18:02:03.361 INFO   [621423\E57ABC] Fanout pass #3 on board '48dc6dfec1c9ec05c2fd3bf731043ac2' completed in 0.47 seconds with 18 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-10-11 18:02:03.824 INFO   [621423\E57ABC] Fanout pass #4 on board 'c31950ae89c1fb94edadd2cdedb179f7' completed in 0.46 seconds with 16 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-10-11 18:02:04.298 INFO   [621423\E57ABC] Fanout pass #5 on board '8a6c68a70fa33f8447f51c37fc8c5ea0' completed in 0.47 seconds with 16 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-10-11 18:02:04.751 INFO   [621423\E57ABC] Fanout pass #6 on board 'd6307ea22a520f88afa690d525b092c4' completed in 0.45 seconds with 16 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-10-11 18:02:05.199 INFO   [621423\E57ABC] Fanout pass #7 on board 'a4a766b0a665d1819fc1c22324f5fe9d' completed in 0.44 seconds with 16 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-10-11 18:02:05.199 INFO   Fanout stopped after 7 passes: no progress for 3 consecutive passes.
+2026-10-11 18:02:05.308 INFO   [621423\E57ABC] Fanout stage completed: started with 239 total SMD pins, completed in 4.02 seconds, escaped pins: 209/239 (87.4%), using 4.30 total CPU seconds, 61.81 GB total allocated, and 1633.7 MB peak heap usage.
+2026-10-11 18:02:05.314 INFO   [621423\E57ABC] Auto-routing stage started on board 'a4a766b0a665d1819fc1c22324f5fe9d' for 56 unrouted items.
+2026-10-11 18:02:08.847 INFO   [621423\E57ABC] Auto-routing pass #1 on board 'a4a766b0a665d1819fc1c22324f5fe9d' was completed in 3.29 seconds with score 821.87 (20 unrouted and 71 violations), using 6.90 CPU seconds and the job allocated 100.04 GB of memory so far.
+2026-10-11 18:02:15.509 WARN   BasicBoard.normalizeTraces: reached 2000 iterations for net '/USB_MCU_D+' — stopping to prevent hang. The board geometry for this net may be oscillating (split/combine cycle); traces are kept as-is and further normalization for this net is suppressed on this board candidate.
+2026-10-11 18:02:16.058 INFO   [621423\E57ABC] Auto-routing pass #2 on board '23d7e0fd7af4d8ce80d53285e0d8e905' was completed in 6.95 seconds with score 821.87 (20 unrouted and 71 violations), using 14.84 CPU seconds and the job allocated 192.91 GB of memory so far.
+2026-10-11 18:02:18.034 INFO   [621423\E57ABC] Auto-routing pass #3 on board 'e4fccc1b5da30592914166438e795156' was completed in 1.72 seconds with score 863.53 (12 unrouted and 71 violations), using 16.82 CPU seconds and the job allocated 222.96 GB of memory so far.
+2026-10-11 18:02:19.605 INFO   [621423\E57ABC] Auto-routing pass #4 on board 'cb5cf66733ea92de5b5d1028f9a11045' was completed in 1.31 seconds with score 863.53 (12 unrouted and 71 violations), using 17.81 CPU seconds and the job allocated 238.55 GB of memory so far.
+2026-10-11 18:02:21.072 INFO   [621423\E57ABC] Auto-routing pass #5 on board '6113a6a478c62b00876b11fb23a25fe0' was completed in 1.20 seconds with score 863.53 (12 unrouted and 71 violations), using 19.79 CPU seconds and the job allocated 268.77 GB of memory so far.
+2026-10-11 18:02:22.530 INFO   [621423\E57ABC] Auto-routing pass #6 on board '895b38722ca35f5e0ee83f1255974814' was completed in 1.19 seconds with score 863.53 (12 unrouted and 71 violations), using 20.77 CPU seconds and the job allocated 284.36 GB of memory so far.
+2026-10-11 18:02:23.975 INFO   [621423\E57ABC] Auto-routing pass #7 on board '373bf97933935c63a8e53ccb968cb0c7' was completed in 1.18 seconds with score 863.53 (12 unrouted and 71 violations), using 22.75 CPU seconds and the job allocated 315.71 GB of memory so far.
+2026-10-11 18:02:25.580 INFO   [621423\E57ABC] Auto-routing pass #8 on board 'cb5cf66733ea92de5b5d1028f9a11045' was completed in 0.00 seconds with score 863.53 (12 unrouted and 71 violations), using 23.74 CPU seconds and the job allocated 330.56 GB of memory so far.
+2026-10-11 18:02:31.290 WARN   BasicBoard.normalizeTraces: reached 2000 iterations for net '/USB_MCU_D+' — stopping to prevent hang. The board geometry for this net may be oscillating (split/combine cycle); traces are kept as-is and further normalization for this net is suppressed on this board candidate.
+2026-10-11 18:02:31.737 INFO   [621423\E57ABC] Auto-routing pass #9 on board 'cb5cf66733ea92de5b5d1028f9a11045' was completed in 6.01 seconds with score 863.53 (12 unrouted and 71 violations), using 29.69 CPU seconds and the job allocated 400.02 GB of memory so far.
+2026-10-11 18:02:33.182 INFO   [621423\E57ABC] Auto-routing pass #10 on board '33894116a24331271f93d1a4f55b6acf' was completed in 1.18 seconds with score 863.53 (12 unrouted and 71 violations), using 31.66 CPU seconds and the job allocated 430.33 GB of memory so far.
+2026-10-11 18:02:34.884 INFO   [621423\E57ABC] Auto-routing pass #11 on board '2dc9d06a3d9090b8ff6a0bd2bce85e6f' was completed in 1.31 seconds with score 858.32 (13 unrouted and 71 violations), using 32.65 CPU seconds and the job allocated 447.16 GB of memory so far.
+2026-10-11 18:02:36.748 INFO   [621423\E57ABC] Auto-routing pass #12 on board '2dc9d06a3d9090b8ff6a0bd2bce85e6f' was completed in 0.00 seconds with score 863.53 (12 unrouted and 71 violations), using 34.62 CPU seconds and the job allocated 474.37 GB of memory so far.
+2026-10-11 18:02:42.730 WARN   BasicBoard.normalizeTraces: reached 2000 iterations for net '/USB_MCU_D+' — stopping to prevent hang. The board geometry for this net may be oscillating (split/combine cycle); traces are kept as-is and further normalization for this net is suppressed on this board candidate.
+2026-10-11 18:02:43.227 INFO   [621423\E57ABC] Auto-routing pass #13 on board '2dc9d06a3d9090b8ff6a0bd2bce85e6f' was completed in 6.34 seconds with score 863.53 (12 unrouted and 71 violations), using 41.47 CPU seconds and the job allocated 551.82 GB of memory so far.
+2026-10-11 18:02:44.806 INFO   [621423\E57ABC] Auto-routing pass #14 on board '60605022f6466b467fa2e1a4a9b70cc6' was completed in 1.31 seconds with score 863.53 (12 unrouted and 71 violations), using 42.46 CPU seconds and the job allocated 567.31 GB of memory so far.
+2026-10-11 18:02:46.380 INFO   [621423\E57ABC] Auto-routing pass #15 on board '90ca9a1a1ebd85e6863cb4442b5d6c58' was completed in 1.31 seconds with score 863.53 (12 unrouted and 71 violations), using 44.43 CPU seconds and the job allocated 595.84 GB of memory so far.
+2026-10-11 18:02:47.954 INFO   [621423\E57ABC] Auto-routing pass #16 on board 'caaea4a50d8d8e6250976d31bc009b52' was completed in 1.31 seconds with score 863.53 (12 unrouted and 71 violations), using 45.41 CPU seconds and the job allocated 612.59 GB of memory so far.
+2026-10-11 18:02:49.524 INFO   [621423\E57ABC] Auto-routing pass #17 on board '3dbc63b0e7e3427e43ca465d6967e142' was completed in 1.30 seconds with score 863.53 (12 unrouted and 71 violations), using 47.39 CPU seconds and the job allocated 640.07 GB of memory so far.
+2026-10-11 18:02:51.094 INFO   [621423\E57ABC] Auto-routing pass #18 on board 'e5d8af97032bd7563b8f9e4ae9c0fa69' was completed in 1.30 seconds with score 863.53 (12 unrouted and 71 violations), using 49.35 CPU seconds and the job allocated 670.71 GB of memory so far.
+2026-10-11 18:02:51.106 INFO   [621423\E57ABC] The router's best score (863.53) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (12 items still unconnected).
 The following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):
   Net '+3V3_CO2' (1 unrouted connection):
-    - via  ->  U8-7
+    - U8-7  ->  U8-19
+  Net '/BAT_LINK_MCU' (1 unrouted connection):
+    - TP4-1  ->  R34-2
   Net '/I2C_SDA' (2 unrouted connections):
-    - U8-10  ->  J3-3
-    - R21-2  ->  U1-12
-  Net '/I2C_SCL' (2 unrouted connections):
-    - J3-4  ->  via
+    - J3-3  ->  U8-10
+    - via  ->  U1-12
+  Net '/I2C_SCL' (3 unrouted connections):
+    - via  ->  J3-4
     - via  ->  U8-9
+    - R22-2  ->  J3-4
   Net '+5V_SYS' (1 unrouted connection):
     - J1-A9  ->  D1-5
   Net '/USB_MCU_D-' (1 unrouted connection):
     - U1-26  ->  R8-2
-  Net '/MAIN_ON' (1 unrouted connection):
+  Net '/USB_MCU_D+' (1 unrouted connection):
+    - R7-2  ->  U1-27
+  Net '/MAIN_ON' (2 unrouted connections):
     - R15-1  ->  U4-3
-2026-09-28 17:53:41.247 INFO   [39836E\0FE70C] Auto-routing stage completed: started with 97 unrouted nets, completed in 32.39 seconds, final score: 881.91 (8 unrouted and 71 violations), using 31.56 total CPU seconds, 470.74 GB total allocated, and 981.4 MB peak heap usage.
-2026-09-28 17:53:41.252 INFO   [39836E\0FE70C] Job '39836E\0FE70C' finished with state: COMPLETED (elapsed: 32.54 seconds, finished at UTC: 2026-09-28T12:23:41.251589Z).
-2026-09-28 17:53:41.676 INFO   Saving output file '/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/scripts/../main/review/routing/AQI_Main.ses' (SES)...
-2026-09-28 17:53:41.683 INFO   Successfully saved output file '/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/scripts/../main/review/routing/AQI_Main.ses' (37059 bytes).
+    - SW4-2  ->  R15-1
+2026-10-11 18:02:51.370 INFO   [621423\E57ABC] Auto-routing stage completed: started with 102 unrouted nets, completed in 50.36 seconds, final score: 863.53 (12 unrouted and 71 violations), using 49.35 total CPU seconds, 670.71 GB total allocated, and 1609.7 MB peak heap usage.
+2026-10-11 18:02:51.375 INFO   [621423\E57ABC] Job '621423\E57ABC' finished with state: COMPLETED (elapsed: 50.52 seconds, finished at UTC: 2026-10-11T12:32:51.374513Z).
+2026-10-11 18:02:51.461 INFO   Saving output file '/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/scripts/../main/review/routing/AQI_Main.ses' (SES)...
+2026-10-11 18:02:51.463 INFO   Successfully saved output file '/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/scripts/../main/review/routing/AQI_Main.ses' (37237 bytes).

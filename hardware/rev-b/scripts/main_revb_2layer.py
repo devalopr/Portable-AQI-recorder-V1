@@ -26,6 +26,7 @@ CUT = 4.0                                   # board length 80 -> 76 mm
 SENSOR_SHIFT = 6.0                          # J3/J4 toward the centre (cable bend room)
 WIDEN = 1.5                                 # extra board width per side (44 -> 47 mm); the outer 1 mm is a lip
 LIP = 1.0
+J5_UP = 3.0                                 # TFT connector toward the top edge: the panel's flex is 19.8 mm long
 ISLAND_DY = -25.0   # CO2 island at the top of the right column (y 21-35), fed through its bottom-right tab
 
 
@@ -235,8 +236,8 @@ def display_bus(b):
              ('/DISP_RST', 11.4, 56.75, 2.6, 22.8, 22.5)]
     for net, px, ry, lx, ty, jx in lanes:
         segs = [(pcb.B_Cu, [(px, 59.6), (px, 58.7)]),
-                (pcb.F_Cu, [(px, 58.7), (px, ry), (lx, ry), (lx, ty), (jx, ty), (jx, 20.2)]),
-                (pcb.B_Cu, [(jx, 20.2), (jx, 18.65)])]
+                (pcb.F_Cu, [(px, 58.7), (px, ry), (lx, ry), (lx, ty), (jx, ty), (jx, 20.2 - J5_UP)]),
+                (pcb.B_Cu, [(jx, 20.2 - J5_UP), (jx, 18.65 - J5_UP)])]
         for layer, pts in segs:
             pts = [q for n, q in enumerate(pts) if n == 0 or q != pts[n - 1]]
             for p0, p1 in zip(pts, pts[1:]):
@@ -244,7 +245,7 @@ def display_bus(b):
                 t.SetStart(V(*p0)); t.SetEnd(V(*p1)); t.SetWidth(pcb.FromMM(0.2)); t.SetLayer(layer)
                 t.SetNet(b.FindNet(net)); t.SetLocked(True); b.Add(t)
         via(b, net, px, 58.7).SetLocked(True)
-        via(b, net, jx, 20.2).SetLocked(True)             # just below J5's pads
+        via(b, net, jx, 20.2 - J5_UP).SetLocked(True)     # just below J5's pads
     # Backlight PWM (module pin 6, far side) takes the outermost lane, south of the display rows at both ends;
     # the router finishes it from (3.0, 20.6) to the backlight FET.
     for layer, pts in [(pcb.B_Cu, [(3.1, 64.5), (3.9, 64.5), (4.7, 63.7)]),
@@ -292,17 +293,17 @@ def display_bus(b):
             t = pcb.PCB_TRACK(b)
             t.SetStart(V(*p0)); t.SetEnd(V(*p1)); t.SetWidth(pcb.FromMM(0.2)); t.SetLayer(pcb.B_Cu)
             t.SetNet(b.FindNet(net)); t.SetLocked(True); b.Add(t)
-    # Battery PWM (GPIO21, module pin 31) across the bottom band: front lane y 65.45 between the button pad rows
-    # and the GPIO2 line, back down before SW3's GPIO2 feed, then to R34.
+    # Battery link enable (GPIO21, module pin 31) across the bottom band: front lane y 65.45 between the button
+    # pad rows and the GPIO2 line, back down before SW3's GPIO2 feed, through TP4, then to R34.
     for layer, pts in [(pcb.B_Cu, [(14.9, 65.3), (16.3, 65.4)]),
                        (pcb.F_Cu, [(16.3, 65.4), (16.35, 65.45), (30.2, 65.45)]),
-                       (pcb.B_Cu, [(30.2, 65.45), (34.2, 65.45), (34.675, 65.9)])]:
+                       (pcb.B_Cu, [(30.2, 65.45), (33.82, 65.45), (34.27, 65.9)])]:
         for p0, p1 in zip(pts, pts[1:]):
             t = pcb.PCB_TRACK(b)
             t.SetStart(V(*p0)); t.SetEnd(V(*p1)); t.SetWidth(pcb.FromMM(0.2)); t.SetLayer(layer)
-            t.SetNet(b.FindNet('/BAT_PWM_MCU')); t.SetLocked(True); b.Add(t)
-    via(b, '/BAT_PWM_MCU', 16.3, 65.4).SetLocked(True)
-    via(b, '/BAT_PWM_MCU', 30.2, 65.45).SetLocked(True)
+            t.SetNet(b.FindNet('/BAT_LINK_MCU')); t.SetLocked(True); b.Add(t)
+    via(b, '/BAT_LINK_MCU', 16.3, 65.4).SetLocked(True)
+    via(b, '/BAT_LINK_MCU', 30.2, 65.45).SetLocked(True)
     # E-paper BUSY (module pin 30, right side) runs up the front just east of the solid ground strip to TP5.
     for layer, pts in [(pcb.B_Cu, [(14.9, 64.5), (16.3, 64.5)]),
                        (pcb.F_Cu, [(16.3, 64.5), (16.45, 64.35), (16.45, 37.2), (19.9, 35.75), (20.6, 35.75)]),
@@ -503,6 +504,38 @@ def epd_header(b):
     orient_to(b, 'R27', 35.2, 13.1, {'1': (0, 1), '2': (0, -1)})
 
 
+def battery_link(b):
+    """Battery board I2C on J2 (pin 1 SDA, pin 2 SCL, as its J9). Q2/Q3 (BSS138) pass the two lines onto the sensor
+    bus when GPIO21 drives their gates through R34; R33 holds the gates low. They sit in a row above R33/R34
+    with drains up (toward J4's I2C pins) and gate/source down (toward R34 and J2). TP4 moves onto the lane."""
+    from kicad_common import K
+    comps = {c['ref']: c for c in json.loads((ROOT / 'design.json').read_text())['components']}
+    for ref, x in (('Q2', 35.55), ('Q3', 39.05)):
+        new = pcb.FootprintLoad(str(K / 'footprints' / 'Package_TO_SOT_SMD.pretty'), 'SOT-23')
+        new.SetFPID(pcb.LIB_ID('Package_TO_SOT_SMD', 'SOT-23'))
+        b.Add(new)
+        new.Flip(new.GetPosition(), False)
+        new.SetReference(ref); new.SetValue(comps[ref]['value'])
+        new.Reference().SetLayer(pcb.B_Fab); new.Reference().SetTextSize(V(0.7, 0.7))
+        new.Reference().SetTextThickness(pcb.FromMM(0.1))
+        new.Value().SetLayer(pcb.B_Fab); new.Value().SetVisible(False)
+        orient_to(b, ref, x, 61.4, {'3': (0, -1)})        # drain up, gate and source down
+        new.Reference().SetPosition(new.GetPosition())
+    sync_nets(b)                                    # nets for the new footprints (and J2's new pins)
+    orient_to(b, 'R34', 35.1, 65.9, {'2': (-1, 0), '1': (1, 0)})   # lane (GPIO21) from the left, gates on the right
+    orient_to(b, 'R33', 35.1, 64.2, {'1': (1, 0), '2': (-1, 0)})   # gate pull-down: gate side above R34's
+    move(b, 'TP4', 32.4, 65.2)                      # on the GPIO21 lane
+    # pin names under the two Dupont headers (back silk)
+    for ref, names in (('J2', ('SDA', 'SCL')), ('J8', ('GND', '5V'))):
+        pins = {p.GetNumber(): p.GetPosition() for p in fp(b, ref).Pads()}
+        for n, name in zip(('1', '2'), names):
+            t = pcb.PCB_TEXT(b)
+            t.SetText(name); t.SetLayer(pcb.B_SilkS); t.SetMirrored(True)
+            t.SetTextSize(V(0.8, 0.8)); t.SetTextThickness(pcb.FromMM(0.15))
+            t.SetPosition(pcb.VECTOR2I(pins[n].x, pcb.FromMM(74.85)))
+            b.Add(t)
+
+
 def place(b):
     # ESP32 module and its supply caps move up with the edge; the antenna stays at the edge.
     shift(b, ['U1', 'C1', 'C2', 'C3'], dy=-CUT)
@@ -540,6 +573,11 @@ def place(b):
         move_island(b)
     straight_headers(b)
     epd_header(b)
+    shift(b, ['J5'], dy=-J5_UP)                     # flex reach: 19.8 mm from the panel edge to its tip
+    battery_link(b)
+    for t in b.GetDrawings():                       # the baseline still carries the Rev A name
+        if t.GetClass() == 'PCB_TEXT' and t.GetText() == 'AQI MAIN A':
+            t.SetText('AQI MAIN B')
     # Button labels sit left of centre so "OK" clears J1's shield slot.
     for t in b.GetDrawings():
         if t.GetClass() == 'PCB_TEXT' and t.GetLayer() == pcb.F_SilkS and t.GetText() in ('L', 'OK', 'R'):
@@ -617,14 +655,16 @@ def sync_design(b):
 
 
 def sync_fields(b):
-    """Fitted/unfitted state and the MPN, Manufacturer, LCSC and Assembly note fields follow design.json (the 4-layer
-    baseline predates later population changes). New fields are hidden on B.Fab."""
+    """Fitted/unfitted state, values and the MPN, Manufacturer, LCSC and Assembly note fields follow design.json
+    (the 4-layer baseline predates later changes). New fields are hidden on B.Fab."""
     comps = {c['ref']: c for c in json.loads((ROOT / 'design.json').read_text())['components']}
     for f in b.GetFootprints():
         c = comps.get(f.GetReference())
         if c is None:
             continue
         f.SetDNP(bool(c.get('dnp')))
+        if f.GetValue() != c['value']:
+            f.SetValue(c['value'])
         have = {fld.GetName(): fld for fld in f.GetFields()}
         for name, key in [('MPN', 'mpn'), ('Manufacturer', 'manufacturer'), ('LCSC', 'lcsc'), ('Assembly note', 'note')]:
             text = c.get(key) or ''

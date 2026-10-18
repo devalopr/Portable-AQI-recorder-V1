@@ -1156,6 +1156,41 @@
      "price": 0.0023
     }
    ]
+  },
+  "C82045": {
+   "lcsc": "C82045",
+   "model": "BSS138LT1G",
+   "manufacturer": "onsemi",
+   "package": "SOT-23",
+   "stock": 513161,
+   "library_type": "extended",
+   "preferred": false,
+   "prices": [
+    {
+     "qty": "1+",
+     "price": 0.0437
+    },
+    {
+     "qty": "100+",
+     "price": 0.0349
+    },
+    {
+     "qty": "300+",
+     "price": 0.0305
+    },
+    {
+     "qty": "3000+",
+     "price": 0.025
+    },
+    {
+     "qty": "6000+",
+     "price": 0.0237
+    },
+    {
+     "qty": "9000+",
+     "price": 0.0229
+    }
+   ]
   }
  }
 }

@@ -16,6 +16,8 @@ Changes in the 2-layer, 47 × 76 mm re-layout:
   The limit is USB-C: its shield legs pass through the board and must stay clear of the OK button's pads.
 - **CO₂ on top.** The CO₂ island is now at the top of the right column (y = 21–35 mm, under J5), above SEN5x and SEN6x. It is fed through its bottom-right tab instead of the middle tab (see Layout). Set `ISLAND_DY = 0` in `main_revb_2layer.py` to go back to the island at the bottom of the column.
 - **Sensor connectors.** J3 (SEN5x, y = 37–49 mm) and J4 (SEN6x, y = 49.8–59.4 mm) sit below the island, 6 mm in from the original right edge. Their mouths face the edge from x = 37.5 mm, leaving 8 mm on the board for the GH plug and for the cable to bend down before it reaches the case.
+- **Battery link is I²C.** The battery board now reports over I²C instead of PWM. J2 carries SDA/SCL and joins the sensor bus through two switch transistors (see "Interface to the battery board").
+- **TFT connector moved up.** J5 sits 3 mm nearer the top edge (pads at y = 15.65 mm) so the display's 19.8 mm flex reaches it.
 - **E-paper through an adapter.** The on-board e-paper boost circuit and its 24-pin FPC connector are gone. An unfitted 8-pin header J6 takes their place (see below).
 - **Two layers.** The front copper, where only the buttons sit, carries ground plus as few signals as possible. A few critical nets are laid first as fixed routes (see Layout), and the rest are routed around them.
 
@@ -27,9 +29,9 @@ The front carries only the display and the three buttons. Everything else, inclu
   - **Size:** 42.72 × 60.26 × 2.5 mm, with a 36.72 × 48.96 mm active area (common datasheet values; you measured about 42.5 × 60 × 2.5 mm).
   - **Position:** centred in the Rev A display envelope, which spans x = 0.64–43.36 mm, y = 1.5–62.46 mm (board origin top-left, seen from the front). The panel itself spans y = 1.85–62.11 mm.
   - **Height:** it sits on 0.2 mm tape, so its front face is 2.7 mm above the board.
-  - **Flex:** exits at the top, wraps over the top edge (about 1.5 mm past it) and runs into J5 on the back. The active area therefore sits toward the buttons, and firmware rotates the image.
+  - **Flex:** exits at the top, wraps over the top edge and runs into J5 on the back. The flex is 19.8 mm long from the panel edge to its tip and 11 mm wide (panel drawing in `../references`). With J5 at its new position that leaves an estimated 1–2 mm of slack, so allow about 3 mm past the board's top edge for the loop. The active area sits toward the buttons, and firmware rotates the image.
   - **In the files:** the board-only footprint DS1 carries the panel's 3D model and outline. It isn't in the BOM or the placement file. The envelope is also drawn on Dwgs.User, labelled "TFT DISPLAY BODY (FRONT)".
-  - The active-area offsets (3.0 mm at the sides, 3.2 mm at the far end, 8.1 mm at the flex end) and the flex path are typical values, not from your panel's drawing. Check them against the part you buy.
+  - The active-area offsets (3.0 mm at the sides, 3.2 mm at the far end, 8.1 mm at the flex end) are typical values, and the flex slack depends on how high the flex leaves the panel, which the drawing doesn't give. Test-fit the first board before ordering more.
   - Nothing is placed on the front under the panel.
 - **Buttons.** SW1 LEFT, SW2 OK and SW3 RIGHT sit in one row directly below the display:
   - centres at x = 9, 22 and 35 mm, y = 66.25 mm;
@@ -44,15 +46,15 @@ The front carries only the display and the three buttons. Everything else, inclu
 
 ## Cost
 
-About **$4.63 (₹444) per board at 1000** boards:
+About **$4.70 (₹451) per board at 1000** boards:
 
 | At 1000 boards | Per board |
 |---|---:|
-| Parts | $4.01 |
+| Parts | $4.08 |
 | 2-layer fabrication, 47 × 76 mm | $0.13 (4-layer, 80 mm was $0.30) |
-| JLC assembly | $0.49 |
+| JLC assembly | $0.50 |
 
-Five prototypes cost about $31 each, mostly JLC's per-order assembly setup; the bare 2-layer boards are about $2 for five. Details, assumptions and exclusions are in [review/COST.md](review/COST.md). Only the SCD41 (U8) and the J6/J8 headers are unfitted; the CO₂ supply (LDO U7 with C15, C16 and C42, about $0.24) is assembled so the sensor can be soldered in later on its own. The same design with its original parts was about $10.7 (₹1030) at 1000.
+Five prototypes cost about $32 each, mostly JLC's per-order assembly setup; the bare 2-layer boards are about $2 for five. Details, assumptions and exclusions are in [review/COST.md](review/COST.md). Only the SCD41 (U8) and the J6/J8 headers are unfitted; the CO₂ supply (LDO U7 with C15, C16 and C42, about $0.24) is assembled so the sensor can be soldered in later on its own. The same design with its original parts was about $10.7 (₹1030) at 1000.
 
 ## E-paper option (J6, unfitted)
 
@@ -79,7 +81,10 @@ The display SPI, CS, DC and reset are shared with the TFT, so **fit one display 
 ## Interface to the battery board
 
 - **USB-C J1 is the only power and data input.** It is the same SHOU HAN TYPE-C 16P L6.5 (LCSC C49287211) as the battery board's J1 and J7, using that board's footprint (checked against the maker's drawing) and 3D model. It is on the back, at x = 26.7 mm on the bottom edge (y = 76), with its mouth flush with the edge. That is about 11 mm nearer the centre than in Rev A. Plug it into the battery board's USB-C output J7, which carries 5 V plus USB data passed through from the battery board's input port. It can also plug straight into a computer or adapter.
-- **J2: straight 2.54 mm Dupont header for battery %** (hanxia HX PZ2.54-1x2P ZZ, LCSC C32713268), back side, bottom-right, pin 1 at (33.85, 72.1) mm. The pins stand up from the back, toward the battery board; nothing overhangs the edge. Pin 1 = GND, pin 2 = BAT_PWM, the same order as battery J9, so a straight female-female jumper works. R33 (10 kΩ) pulls BAT_PWM up to +3V2; R34 (1 kΩ) feeds GPIO21. Encoding and receiver: `../firmware/telemetry/README.md`.
+- **J2: straight 2.54 mm Dupont header for the battery board's I²C** (hanxia HX PZ2.54-1x2P ZZ, LCSC C32713268), back side, bottom-right, pin 1 at (33.85, 72.1) mm. The pins stand up from the back, toward the battery board; nothing overhangs the edge. **Pin 1 = SDA, pin 2 = SCL**, the same order as the battery board's J9, so a straight female-female jumper works; the names are on the back silkscreen. There is no ground pin: ground is shared through the USB-C link.
+  - The battery board is an I²C slave at **0x2E** with its own 4.7 kΩ pull-ups. It reports battery %, cell voltage and temperature, charging state and faults, and accepts a charge limit and charge rate. Register map: `battery_i2c.h` in [../../../firmware/lib/BatteryI2c](../../../firmware/lib/BatteryI2c/README.md), copied from the battery repo.
+  - **Q2, Q3 (BSS138) switch the link.** J2's lines join the sensor I²C bus (GPIO0/1) only while GPIO21 is high: R34 (1 kΩ) drives the two gates and R33 (100 kΩ) holds them low. The battery board's pull-ups sit on a rail that is off whenever its output is off; connected directly they would pull the sensor bus down to about half the supply and stop the PM and CO₂ sensors. That happens, for example, when this board is plugged straight into a computer with the jumper still attached. The transistors' sources face J2, so their body diodes block when that side is unpowered.
+  - The firmware closes the link only while the battery board answers, and opens it again if the battery board or any sensor stops answering.
 - **J8: straight Dupont header for external 5 V, unpopulated** (same part), next to J2 (pin 1 at x = 39.95 mm). Pin 1 = GND, pin 2 = 5 V in. D2 (B5819W Schottky, fitted) feeds +5V_SYS, the same point as USB VBUS. The switch and regulators work as normal, and the diode stops the board back-feeding the external supply. A supply above USB VBUS + 0.3 V can back-feed a connected USB host, so don't plug USB into a computer while an external 5 V is attached.
 - Removed with the 10-way JST GH link:
   - the TS3USB30E USB data mux;
@@ -87,7 +92,7 @@ The display SPI, CS, DC and reset are shared with the TFT, so **fit one display 
   - their FETs and resistors;
   - C4, C5, C6 and R24.
 
-  No I2C runs to the battery board any more.
+  Those were Rev A's link. The only signals to the battery board now are USB-C and the two I²C lines on J2.
 
 ## Cost-down changes (same functions)
 
@@ -119,10 +124,10 @@ The firmware in [firmware/](../../../firmware/README.md) uses this map. The boar
 | 8 | LEFT button, active low, R3 pull-up |
 | 9 | OK button, active low, R2 pull-up. Hold OK while resetting to enter the ROM bootloader. |
 | 2 | RIGHT button, active low, R4 pull-up |
-| 21 | BAT_PWM input through R34. Use native USB for logs; do not enable UART TX on GPIO21. |
+| 21 | Battery I²C link enable (output, through R34 to the Q2/Q3 gates; high = J2 joined to the sensor bus). Use native USB for logs; do not enable UART TX on GPIO21. |
 | 3 | Backlight PWM, now driving a MOSFET gate (R27 pull-down) |
-| 0 | I²C SDA (SEN5x at 0x69, SEN6x at 0x6B, SCD4x at 0x62) |
-| 1 | I²C SCL |
+| 0 | I²C SDA (SEN5x at 0x69, SEN6x at 0x6B, SCD4x at 0x62, battery board at 0x2E through Q2) |
+| 1 | I²C SCL (battery board through Q3) |
 | 20 | E-paper BUSY (J6 pin 1), input; also the ROM UART RX |
 | 18, 19 | Native USB D−, D+ (to J1 through R7/R8 and D1) |
 
@@ -143,13 +148,13 @@ MOSI (GPIO6) and RST (GPIO7) are unchanged. The display SPI goes through the GPI
 Two layers. Nearly every part is on the back, so the back carries most signals, and the front carries ground plus the fixed routes below.
 
 - **Ground.**
-  - Both layers are poured with GND and stitched with 228 vias:
+  - Both layers are poured with GND and stitched with 226 vias:
     - one beside every ground pad, placed before routing so the router must leave room for it;
     - a 2 mm edge fence;
     - a 3 mm field grid;
     - repair vias for any pocket.
   - All ground copper is one connected area except the CO₂ island, which joins through the bridge (see below).
-  - The front pour covers about 76% of the board and the back about 64%.
+  - The front pour covers about 75% of the board and the back about 66%.
 - **Ground neck.** The CO₂ island's slots cut the right half of the board between y = 21 and 35 mm, so every return current between the top and bottom halves passes through the neck on the left. The front copper at x = 8.5–16 mm, y = 23.3–35.5 mm is kept free of signal tracks; vias are allowed. That keeps a continuous 7.5 mm ground bridge there.
 - **Fixed routes** (drawn before autorouting, in `main_revb_2layer.py`):
   - **Display SPI.** DC, CS, SCK, MOSI and RST run as a 5-lane front bus. It starts with vias above the module's top pins, runs up the left edge and along y = 21–23 mm, then drops through vias beside J5's pads.
@@ -159,11 +164,12 @@ Two layers. Nearly every part is on the back, so the back carries most signals, 
     - GPIO8 (LEFT) runs straight down the front.
     - GPIO9 (OK) goes past the module corner on the back, then down the front.
     - GPIO2 (RIGHT) leaves pin 5 on the back, up a via in the lane beside the module's centre ground pads, then along the front between the button pad rows.
-  - **Battery PWM (GPIO21).** It crosses the bottom band on the front at y = 65.45 mm.
+  - **Battery link enable (GPIO21).** It crosses the bottom band on the front at y = 65.45 mm, through TP4, to R34.
   - **E-paper BUSY.** It runs up the front from the module to TP5; the router takes it on to J6.
   - **USB.** The module-side pair threads past the pin-30/31 vias. D1's ground goes through a via under its body to the USB-C shield.
   - **Load switch U4.** CT, ON and QOD go directly to C8, R15 and R16.
 - **Placement changes for two layers.**
+  - Q2/Q3 (battery I²C link) sit in a row just below J4, drains up toward J4's I²C pins, with R33/R34 below them and TP4 on the GPIO21 lane.
   - U4 (load switch) took the CO₂ LDO U7's place and is turned 180°, so its control pins face their parts. U7 moved beside J3's 5 V pin, just below the island.
   - R7/R8 swapped, so the USB pair keeps the same order from the module through the resistors to D1.
   - R27, the backlight gate pull-down, sits beside Q1 between its gate and source pins (it was at the end of the left-edge backlight lane, where J6 now is).
@@ -171,7 +177,7 @@ Two layers. Nearly every part is on the back, so the back carries most signals, 
   - TP2/TP3 moved to the left edge (the touch-up moves TP3 beside R3 only if the router can't reach it there); C7, R2 and R3 moved up 1.5–3 mm to open a fan-out band above the module's top pins.
 - **Routing and power.**
   - Freerouting routes the rest, with the back preferred. An A* finisher (`astar_finish.py`) closes what the router leaves, moving other tracks only when everything it moves reconnects.
-  - Power nets are 0.6 mm except a few short 0.4–0.5 mm squeezes (about 6.5 mm of +3V2, 5 mm of +5V_SYS and 3 mm of +5V_SW). +3V3_CO2 is 0.25 mm through the island tab; the SCD41's peak draw is under 0.2 A.
+  - Power nets are 0.6 mm except a few short 0.3–0.45 mm squeezes (about 8 mm of +3V2, 7 mm of +5V_SYS and 3 mm of +5V_SW). +3V3_CO2 is 0.25 mm through the island tab; the SCD41's peak draw is under 0.2 A.
 - **Bucks.** Each SY8089's input cap, IC and inductor sit together on the back. Their grounds join the back pour, with vias to the front plane beside each ground pad.
 
 ## Checks (review/)
@@ -197,7 +203,7 @@ Needs KiCad 10, a Java 25+ runtime (Homebrew `openjdk`) and Freerouting 2.4.1 (`
    6. **DRC.**
 4. `main_revb_cost.py` recomputes `review/COST.md`. It picks up the layer count and board size from the board.
 
-Freerouting's result depends on its input, so a rerun after any change gives a different board, and the finisher may need a hand. The 4-layer flow (`main_revb_layout.py`) still rebuilds the 80 mm board.
+Freerouting's result depends on its input, so a rerun after any change gives a different board, and the finisher may need a hand. The 4-layer scripts (`main_revb_board.py`, `main_revb_layout.py`) built the frozen 80 mm baseline; they are kept for reference and no longer match the current schematic.
 
 Hand edits made in KiCad are not captured by the scripts. Once you edit the `.kicad_pcb` by hand, treat it as the source of truth.
 
@@ -220,7 +226,7 @@ Hand edits made in KiCad are not captured by the scripts. Once you edit the `.ki
    - the CO₂ island's tab feed;
    - the U4 corner by the slot;
    - the left-edge display bus.
-5. **Firmware.** [../../../firmware](../../../firmware/README.md) implements the pin map above (buttons on GPIO8/9/2, battery % from BAT_PWM, the display on DC = GPIO10, CS = GPIO4, SCK = GPIO5). On the first board, check the display orientation and colours, backlight steps and sensor detection. The e-paper build still needs BUSY on GPIO20 and a driver for the chosen panel.
+5. **Firmware.** [../../../firmware](../../../firmware/README.md) implements the pin map above (buttons on GPIO8/9/2, the battery board over I²C with GPIO21 as its link enable, the display on DC = GPIO10, CS = GPIO4, SCK = GPIO5). On the first board, check the display orientation and colours, backlight steps and sensor detection. The e-paper build still needs BUSY on GPIO20 and a driver for the chosen panel.
 6. **USB-C supply and fit.** LCSC had only 2,553 of C49287211 in stock (2026-09-27). The battery board uses two per set, so 1000 sets need 3000. Reserve stock or approve the HRO TYPE-C-31-M-12 as the alternate, which needs a footprint and breakout change. SHOU HAN's drawing is for 0.8 mm boards, so check shell-leg soldering and retention on this 1.6 mm board. The battery board has the same open check. In JLC's placement preview, confirm J1's rotation: its footprint comes from the EasyEDA catalogue.
 7. **Pricing.** Get a real JLCPCB quote. The cost uses catalogue tiers and published assembly rates, not a quotation.
 8. **Carried over from Rev A:**

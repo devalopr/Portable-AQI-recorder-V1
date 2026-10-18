@@ -91,7 +91,7 @@ class Project:
                 justify=''
                 if c['lib'].startswith('Device:') and name in ['Reference','Value']:
                     px=x+3.81;py=y+(-1.27 if name=='Reference' else 1.27);justify='(justify left)'
-                if c['ref'] in ['Q1','Q2','Q4','Q5'] and c['lib'].startswith('Transistor_FET:') and name in ['Reference','Value']:
+                if c['ref'].startswith('Q') and c['lib'].startswith('Transistor_FET:') and name in ['Reference','Value']:
                     px=x+5.08;py=y+(-1.27 if name=='Reference' else 1.27);justify='(justify left)'
                 hidden='(hide yes)' if name not in ['Reference','Value'] or c['ref'].startswith('#') else ''
                 if name=='Value' and len(v)>24: v=v[:24] if c.get('short_value') else v

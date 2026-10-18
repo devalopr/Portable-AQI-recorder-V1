@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/main/AQI_Main.kicad_sch</source>
-    <date>2026-09-28T19:17:57</date>
+    <date>2026-10-11T17:59:40</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -583,13 +583,13 @@
       </units>
     </comp>
     <comp ref="J2">
-      <value>BAT PWM / Dupont</value>
+      <value>BAT I2C / Dupont</value>
       <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
       <fields>
         <field name="MPN">HX PZ2.54-1x2P ZZ</field>
         <field name="Manufacturer">hanxia</field>
         <field name="LCSC">C32713268</field>
-        <field name="Assembly note">Matches battery board J9: pin 1 GND, pin 2 BAT_PWM. Straight female-female jumper.</field>
+        <field name="Assembly note">Battery board J9: pin 1 SDA, pin 2 SCL (3.3 V, pull-ups on the battery board, slave 0x2E). Straight female-female jumper; ground is shared through the USB-C link.</field>
         <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -598,7 +598,7 @@
       <property name="MPN" value="HX PZ2.54-1x2P ZZ"/>
       <property name="Manufacturer" value="hanxia"/>
       <property name="LCSC" value="C32713268"/>
-      <property name="Assembly note" value="Matches battery board J9: pin 1 GND, pin 2 BAT_PWM. Straight female-female jumper."/>
+      <property name="Assembly note" value="Battery board J9: pin 1 SDA, pin 2 SCL (3.3 V, pull-ups on the battery board, slave 0x2E). Straight female-female jumper; ground is shared through the USB-C link."/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -883,6 +883,72 @@
       <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>254d49f7-69b2-57fa-bc71-db783008edd9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>BSS138</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="MPN">BSS138LT1G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C82045</field>
+        <field name="Assembly note">Battery I2C link pass FET: gate = link enable, source = J2 side, drain = sensor I2C bus.</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="BSS138" description="50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"/>
+      <property name="MPN" value="BSS138LT1G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C82045"/>
+      <property name="Assembly note" value="Battery I2C link pass FET: gate = link enable, source = J2 side, drain = sensor I2C bus."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
+      <property name="ki_keywords" value="N-Channel MOSFET"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e12e10f-74d8-5799-bdbe-a947799e1b4c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>BSS138</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="MPN">BSS138LT1G</field>
+        <field name="Manufacturer">onsemi</field>
+        <field name="LCSC">C82045</field>
+        <field name="Assembly note">Battery I2C link pass FET: gate = link enable, source = J2 side, drain = sensor I2C bus.</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="BSS138" description="50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"/>
+      <property name="MPN" value="BSS138LT1G"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="LCSC" value="C82045"/>
+      <property name="Assembly note" value="Battery I2C link pass FET: gate = link enable, source = J2 side, drain = sensor I2C bus."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
+      <property name="ki_keywords" value="N-Channel MOSFET"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>783c6bc9-a202-5041-a7c7-3efabd2d4e61</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1470,13 +1536,13 @@
       </units>
     </comp>
     <comp ref="R33">
-      <value>10kR</value>
+      <value>100kR</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN"/>
         <field name="Manufacturer"/>
-        <field name="LCSC">C25804</field>
-        <field name="Assembly note">Battery PWM receiver: pull-up to +3V2 and GPIO21 boot-UART contention limiting.</field>
+        <field name="LCSC">C25803</field>
+        <field name="Assembly note">Holds the battery I2C link off until firmware enables it.</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -1484,8 +1550,8 @@
       <libsource lib="Device" part="R_Small_US" description="Resistor, small US symbol"/>
       <property name="MPN" value=""/>
       <property name="Manufacturer" value=""/>
-      <property name="LCSC" value="C25804"/>
-      <property name="Assembly note" value="Battery PWM receiver: pull-up to +3V2 and GPIO21 boot-UART contention limiting."/>
+      <property name="LCSC" value="C25803"/>
+      <property name="Assembly note" value="Holds the battery I2C link off until firmware enables it."/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
       <property name="ki_keywords" value="r resistor"/>
@@ -1508,7 +1574,7 @@
         <field name="MPN"/>
         <field name="Manufacturer"/>
         <field name="LCSC">C21190</field>
-        <field name="Assembly note">Battery PWM receiver: pull-up to +3V2 and GPIO21 boot-UART contention limiting.</field>
+        <field name="Assembly note">Battery I2C link enable from GPIO21 to the Q2/Q3 gates; limits the ROM boot-log edges.</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -1517,7 +1583,7 @@
       <property name="MPN" value=""/>
       <property name="Manufacturer" value=""/>
       <property name="LCSC" value="C21190"/>
-      <property name="Assembly note" value="Battery PWM receiver: pull-up to +3V2 and GPIO21 boot-UART contention limiting."/>
+      <property name="Assembly note" value="Battery I2C link enable from GPIO21 to the Q2/Q3 gates; limits the ROM boot-log edges."/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
       <property name="ki_keywords" value="r resistor"/>
@@ -1752,7 +1818,7 @@
       </units>
     </comp>
     <comp ref="TP4">
-      <value>BAT_PWM_MCU</value>
+      <value>BAT_LINK_MCU</value>
       <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
       <fields>
         <field name="MPN"/>
@@ -2535,6 +2601,25 @@
         <pin num="3" name="D" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Transistor_FET" part="BSS138">
+      <description>50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23</description>
+      <docs>https://www.onsemi.com/pub/Collateral/BSS138-D.PDF</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BSS138</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/pub/Collateral/BSS138-D.PDF</field>
+        <field name="Description">50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
   </libparts>
   <libraries>
     <library logical="AQI">
@@ -2580,7 +2665,6 @@
       <node ref="R21" pin="1" pintype="passive"/>
       <node ref="R22" pin="1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
-      <node ref="R33" pin="1" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="3V3_3" pintype="power_in"/>
@@ -2623,161 +2707,172 @@
       <node ref="SW4" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U4" pin="1" pinfunction="VIN_1" pintype="power_in"/>
     </net>
-    <net code="6" name="/BAT_PWM" class="Default">
-      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
-      <node ref="R33" pin="2" pintype="passive"/>
+    <net code="6" name="/BAT_LINK_EN" class="Default">
+      <node ref="Q2" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="Q3" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R33" pin="1" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
     </net>
-    <net code="7" name="/BAT_PWM_MCU" class="Default">
+    <net code="7" name="/BAT_LINK_MCU" class="Default">
       <node ref="R34" pin="2" pintype="passive"/>
       <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="31" pinfunction="GPIO21/U0TXD_31" pintype="bidirectional"/>
     </net>
-    <net code="8" name="/BL_A" class="Default">
+    <net code="8" name="/BAT_SCL" class="I2C,Default">
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="S_2" pintype="passive"/>
+    </net>
+    <net code="9" name="/BAT_SDA" class="I2C,Default">
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S_2" pintype="passive"/>
+    </net>
+    <net code="10" name="/BL_A" class="Default">
       <node ref="J5" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="R28" pin="2" pintype="passive"/>
     </net>
-    <net code="9" name="/BL_K" class="Default">
+    <net code="11" name="/BL_K" class="Default">
       <node ref="J5" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="Q1" pin="3" pinfunction="D_3" pintype="passive"/>
     </net>
-    <net code="10" name="/BL_PWM" class="Default">
+    <net code="12" name="/BL_PWM" class="Default">
       <node ref="Q1" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R27" pin="1" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="GPIO3/ADC1_CH3_6" pintype="bidirectional"/>
     </net>
-    <net code="11" name="/BOOT_GPIO2" class="Default">
+    <net code="13" name="/BOOT_GPIO2" class="Default">
       <node ref="R4" pin="2" pintype="passive"/>
       <node ref="SW3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="GPIO2/ADC1_CH2_5" pintype="bidirectional"/>
     </net>
-    <net code="12" name="/BOOT_GPIO8" class="Default">
+    <net code="14" name="/BOOT_GPIO8" class="Default">
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="GPIO8_22" pintype="bidirectional"/>
     </net>
-    <net code="13" name="/BOOT_GPIO9" class="Default">
+    <net code="15" name="/BOOT_GPIO9" class="Default">
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="GPIO9_23" pintype="bidirectional"/>
     </net>
-    <net code="14" name="/CORE_FB" class="Default">
+    <net code="16" name="/CORE_FB" class="Default">
       <node ref="R17" pin="2" pintype="passive"/>
       <node ref="R18" pin="1" pintype="passive"/>
       <node ref="U5" pin="5" pinfunction="FB_5" pintype="input"/>
     </net>
-    <net code="15" name="/CORE_SW" class="Default">
+    <net code="17" name="/CORE_SW" class="Default">
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="LX_3" pintype="output"/>
     </net>
-    <net code="16" name="/DISP_CS" class="SPI,Default">
+    <net code="18" name="/DISP_CS" class="SPI,Default">
       <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J6" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="18" pinfunction="GPIO4/ADC1_CH4_18" pintype="bidirectional"/>
     </net>
-    <net code="17" name="/DISP_DC" class="SPI,Default">
+    <net code="19" name="/DISP_DC" class="SPI,Default">
       <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J6" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="GPIO10_16" pintype="bidirectional"/>
     </net>
-    <net code="18" name="/DISP_MOSI" class="SPI,Default">
+    <net code="20" name="/DISP_MOSI" class="SPI,Default">
       <node ref="J5" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="J6" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="U1" pin="20" pinfunction="GPIO6_20" pintype="bidirectional"/>
     </net>
-    <net code="19" name="/DISP_RST" class="SPI,Default">
+    <net code="21" name="/DISP_RST" class="SPI,Default">
       <node ref="J5" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U1" pin="21" pinfunction="GPIO7_21" pintype="bidirectional"/>
     </net>
-    <net code="20" name="/DISP_SCK" class="SPI,Default">
+    <net code="22" name="/DISP_SCK" class="SPI,Default">
       <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J6" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="19" pinfunction="GPIO5/ADC2_CH0_19" pintype="bidirectional"/>
     </net>
-    <net code="21" name="/EPD_BUSY" class="Default">
+    <net code="23" name="/EPD_BUSY" class="Default">
       <node ref="J6" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="30" pinfunction="GPIO20/U0RXD_30" pintype="bidirectional"/>
     </net>
-    <net code="22" name="/EXT_5V" class="Default">
+    <net code="24" name="/EXT_5V" class="Default">
       <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J8" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="23" name="/I2C_SCL" class="I2C,Default">
+    <net code="25" name="/I2C_SCL" class="I2C,Default">
       <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J4" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R22" pin="2" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="GPIO1/ADC1_CH1/XTAL_32K_N_13" pintype="bidirectional"/>
       <node ref="U8" pin="9" pinfunction="SCL_9" pintype="input"/>
     </net>
-    <net code="24" name="/I2C_SDA" class="I2C,Default">
+    <net code="26" name="/I2C_SDA" class="I2C,Default">
       <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R21" pin="2" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="GPIO0/ADC1_CH0/XTAL_32K_P_12" pintype="bidirectional"/>
       <node ref="U8" pin="10" pinfunction="SDA_10" pintype="bidirectional"/>
     </net>
-    <net code="25" name="/MAIN_CT" class="Default">
+    <net code="27" name="/MAIN_CT" class="Default">
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U4" pin="4" pinfunction="CT_4" pintype="output"/>
     </net>
-    <net code="26" name="/MAIN_ON" class="Default">
+    <net code="28" name="/MAIN_ON" class="Default">
       <node ref="R15" pin="1" pintype="passive"/>
       <node ref="SW4" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U4" pin="3" pinfunction="ON_3" pintype="input"/>
     </net>
-    <net code="27" name="/MAIN_QOD" class="Default">
+    <net code="29" name="/MAIN_QOD" class="Default">
       <node ref="R16" pin="2" pintype="passive"/>
       <node ref="U4" pin="5" pinfunction="QOD_5" pintype="open_collector"/>
     </net>
-    <net code="28" name="/MCU_EN" class="Default">
+    <net code="30" name="/MCU_EN" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="EN/CHIP_PU_8" pintype="input"/>
     </net>
-    <net code="29" name="/PM_FB" class="Default">
+    <net code="31" name="/PM_FB" class="Default">
       <node ref="R19" pin="2" pintype="passive"/>
       <node ref="R20" pin="1" pintype="passive"/>
       <node ref="U6" pin="5" pinfunction="FB_5" pintype="input"/>
     </net>
-    <net code="30" name="/PM_SW" class="Default">
+    <net code="32" name="/PM_SW" class="Default">
       <node ref="L2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U6" pin="3" pinfunction="LX_3" pintype="output"/>
     </net>
-    <net code="31" name="/USB_CC1" class="USB,Default">
+    <net code="33" name="/USB_CC1" class="USB,Default">
       <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
       <node ref="R5" pin="1" pintype="passive"/>
     </net>
-    <net code="32" name="/USB_CC2" class="USB,Default">
+    <net code="34" name="/USB_CC2" class="USB,Default">
       <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
     </net>
-    <net code="33" name="/USB_D+" class="USB,Default">
+    <net code="35" name="/USB_D+" class="USB,Default">
       <node ref="D1" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="D1" pin="4" pinfunction="I/O2_4" pintype="passive"/>
       <node ref="J1" pin="A6" pinfunction="D+_A_A6" pintype="bidirectional"/>
       <node ref="J1" pin="B6" pinfunction="D+_B_B6" pintype="bidirectional"/>
       <node ref="R7" pin="1" pintype="passive"/>
     </net>
-    <net code="34" name="/USB_D-" class="USB,Default">
+    <net code="36" name="/USB_D-" class="USB,Default">
       <node ref="D1" pin="1" pinfunction="I/O1_1" pintype="passive"/>
       <node ref="D1" pin="6" pinfunction="I/O1_6" pintype="passive"/>
       <node ref="J1" pin="A7" pinfunction="D-_A_A7" pintype="bidirectional"/>
       <node ref="J1" pin="B7" pinfunction="D-_B_B7" pintype="bidirectional"/>
       <node ref="R8" pin="1" pintype="passive"/>
     </net>
-    <net code="35" name="/USB_MCU_D+" class="USB,Default">
+    <net code="37" name="/USB_MCU_D+" class="USB,Default">
       <node ref="R7" pin="2" pintype="passive"/>
       <node ref="U1" pin="27" pinfunction="GPIO19/USB_D+_27" pintype="bidirectional"/>
     </net>
-    <net code="36" name="/USB_MCU_D-" class="USB,Default">
+    <net code="38" name="/USB_MCU_D-" class="USB,Default">
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="U1" pin="26" pinfunction="GPIO18/USB_D-_26" pintype="bidirectional"/>
     </net>
-    <net code="37" name="GND" class="Default">
+    <net code="39" name="GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
@@ -2796,7 +2891,6 @@
       <node ref="J1" pin="A1" pinfunction="GND_A1_B12_A1" pintype="power_in"/>
       <node ref="J1" pin="A12" pinfunction="GND_A12_B1_A12" pintype="power_in"/>
       <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
-      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J3" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -2809,6 +2903,7 @@
       <node ref="R18" pin="2" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
       <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2846,58 +2941,58 @@
       <node ref="U8" pin="21" pinfunction="GND_21" pintype="passive"/>
       <node ref="U8" pin="6" pinfunction="GND_6" pintype="power_in"/>
     </net>
-    <net code="38" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+    <net code="40" name="unconnected-(J1-SBU1-PadA8)" class="Default">
       <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="passive+no_connect"/>
     </net>
-    <net code="39" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+    <net code="41" name="unconnected-(J1-SBU2-PadB8)" class="Default">
       <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="passive+no_connect"/>
     </net>
-    <net code="40" name="unconnected-(J3-Pin_6-Pad6)" class="Default">
+    <net code="42" name="unconnected-(J3-Pin_6-Pad6)" class="Default">
       <node ref="J3" pin="6" pinfunction="Pin_6_6" pintype="passive+no_connect"/>
     </net>
-    <net code="41" name="unconnected-(U1-NC-Pad4)" class="Default">
+    <net code="43" name="unconnected-(U1-NC-Pad4)" class="Default">
       <node ref="U1" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="42" name="unconnected-(U1-NC-Pad7)" class="Default">
+    <net code="44" name="unconnected-(U1-NC-Pad7)" class="Default">
       <node ref="U1" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="43" name="unconnected-(U1-NC-Pad9)" class="Default">
+    <net code="45" name="unconnected-(U1-NC-Pad9)" class="Default">
       <node ref="U1" pin="9" pinfunction="NC_9" pintype="no_connect"/>
     </net>
-    <net code="44" name="unconnected-(U1-NC-Pad10)" class="Default">
+    <net code="46" name="unconnected-(U1-NC-Pad10)" class="Default">
       <node ref="U1" pin="10" pinfunction="NC_10" pintype="no_connect"/>
     </net>
-    <net code="45" name="unconnected-(U1-NC-Pad15)" class="Default">
+    <net code="47" name="unconnected-(U1-NC-Pad15)" class="Default">
       <node ref="U1" pin="15" pinfunction="NC_15" pintype="no_connect"/>
     </net>
-    <net code="46" name="unconnected-(U1-NC-Pad17)" class="Default">
+    <net code="48" name="unconnected-(U1-NC-Pad17)" class="Default">
       <node ref="U1" pin="17" pinfunction="NC_17" pintype="no_connect"/>
     </net>
-    <net code="47" name="unconnected-(U1-NC-Pad24)" class="Default">
+    <net code="49" name="unconnected-(U1-NC-Pad24)" class="Default">
       <node ref="U1" pin="24" pinfunction="NC_24" pintype="no_connect"/>
     </net>
-    <net code="48" name="unconnected-(U1-NC-Pad25)" class="Default">
+    <net code="50" name="unconnected-(U1-NC-Pad25)" class="Default">
       <node ref="U1" pin="25" pinfunction="NC_25" pintype="no_connect"/>
     </net>
-    <net code="49" name="unconnected-(U1-NC-Pad28)" class="Default">
+    <net code="51" name="unconnected-(U1-NC-Pad28)" class="Default">
       <node ref="U1" pin="28" pinfunction="NC_28" pintype="no_connect"/>
     </net>
-    <net code="50" name="unconnected-(U1-NC-Pad29)" class="Default">
+    <net code="52" name="unconnected-(U1-NC-Pad29)" class="Default">
       <node ref="U1" pin="29" pinfunction="NC_29" pintype="no_connect"/>
     </net>
-    <net code="51" name="unconnected-(U1-NC-Pad32)" class="Default">
+    <net code="53" name="unconnected-(U1-NC-Pad32)" class="Default">
       <node ref="U1" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="52" name="unconnected-(U1-NC-Pad33)" class="Default">
+    <net code="54" name="unconnected-(U1-NC-Pad33)" class="Default">
       <node ref="U1" pin="33" pinfunction="NC_33" pintype="no_connect"/>
     </net>
-    <net code="53" name="unconnected-(U1-NC-Pad34)" class="Default">
+    <net code="55" name="unconnected-(U1-NC-Pad34)" class="Default">
       <node ref="U1" pin="34" pinfunction="NC_34" pintype="no_connect"/>
     </net>
-    <net code="54" name="unconnected-(U1-NC-Pad35)" class="Default">
+    <net code="56" name="unconnected-(U1-NC-Pad35)" class="Default">
       <node ref="U1" pin="35" pinfunction="NC_35" pintype="no_connect"/>
     </net>
-    <net code="55" name="unconnected-(U7-NC-Pad4)" class="Default">
+    <net code="57" name="unconnected-(U7-NC-Pad4)" class="Default">
       <node ref="U7" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
   </nets>

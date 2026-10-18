@@ -33,9 +33,10 @@ void display_set_brightness(uint8_t percent);
 /// Draw the home screen with current sensor values.
 /// cursor = which DataField row is highlighted.
 /// batteryPercent: 0-100 from the battery board, or -1 when unavailable.
+/// batteryCharging: the battery board reports the cell is charging.
 void display_home(const SensorSample &current, DataField cursor,
                   bool recording, bool bleConnected, bool hasCo2, bool hasNox,
-                  bool hasEnvironment, int batteryPercent);
+                  bool hasEnvironment, int batteryPercent, bool batteryCharging);
 
 /// Draw a full-screen chart of `field` using data from `buf`.
 void display_chart(const DataBuffer &buf, DataField field, const SensorSample &current);

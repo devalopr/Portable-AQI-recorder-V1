@@ -2,14 +2,14 @@
 
 Catalogue snapshot 2026-09-27 (PCBParts JLC/LCSC, `price-snapshot-2026-09-27.json`), USD, INR at 96/USD. Default TFT + SEN5x/SEN6x build; DNP parts (the SCD41 U8 and the J6/J8 headers) excluded; the CO2 supply (U7, C15, C16, C42) is fitted. JLCPCB Standard PCBA, double-sided (buttons on the front, everything else including USB-C on the back). Not a quotation.
 
-Solder joints per board: 222 SMT, 6 through-hole. 33 unique placed parts.
+Solder joints per board: 228 SMT, 6 through-hole. 34 unique placed parts.
 
 | Per board | 5 prototypes | 1000 boards |
 |---|---:|---:|
-| Parts | $5.95 (INR 572) | $4.01 (INR 385) |
+| Parts | $6.04 (INR 580) | $4.08 (INR 391) |
 | PCB fabrication (2-layer, 47 x 76 mm) | $0.40 (INR 38) | $0.13 (INR 12) |
-| Assembly (setup, stencil, feeders, joints) | $24.78 (INR 2378) | $0.49 (INR 47) |
-| **Total** | $31.13 (INR 2988) | $4.63 (INR 444) |
+| Assembly (setup, stencil, feeders, joints) | $25.09 (INR 2409) | $0.50 (INR 48) |
+| **Total** | $31.53 (INR 3027) | $4.70 (INR 451) |
 
 Excludes shipping, import duty and GST, programming/test, the display, PM/CO2 sensors, enclosure and the battery board. JLC may add attrition parts; small orders also pay per-order minimums.
 
@@ -26,6 +26,7 @@ Excludes shipping, import duty and GST, programming/test, the display, PM/CO2 se
 | C1,C15 | 1uF 16V | C15849 | basic | 2 | 0.0543 | 0.109 |
 | U5,U6 | SY8089A1AAC | C479074 | extended | 2 | 0.0520 | 0.104 |
 | L1,L2 | 2.2uH SWPA4020S | C83423 | extended | 2 | 0.0442 | 0.088 |
+| Q2,Q3 | BSS138 | C82045 | extended | 2 | 0.0305 | 0.061 |
 | Q1 | AO3400A | C20917 | basic | 1 | 0.0520 | 0.052 |
 | J1 | USB-C / standalone | C49287211 | extended | 1 | 0.0470 | 0.047 |
 | J3 | SEN5x / 5V | C51940119 | extended | 1 | 0.0434 | 0.043 |
@@ -37,10 +38,10 @@ Excludes shipping, import duty and GST, programming/test, the display, PM/CO2 se
 | SW1 | LEFT | C318884 | basic | 1 | 0.0138 | 0.014 |
 | SW2 | OK | C318884 | basic | 1 | 0.0138 | 0.014 |
 | SW3 | RIGHT | C318884 | basic | 1 | 0.0138 | 0.014 |
-| R15,R17,R19,R27 | 100kR | C25803 | basic | 4 | 0.0024 | 0.010 |
-| J2 | BAT PWM / Dupont | C32713268 | extended | 1 | 0.0088 | 0.009 |
+| R15,R17,R19,R27,R33 | 100kR | C25803 | basic | 5 | 0.0021 | 0.010 |
+| J2 | BAT I2C / Dupont | C32713268 | extended | 1 | 0.0088 | 0.009 |
 | C8 | 1nF 25V | C1588 | basic | 1 | 0.0068 | 0.007 |
-| R1-R4,R33 | 10kR | C25804 | basic | 5 | 0.0013 | 0.006 |
+| R1-R4 | 10kR | C25804 | basic | 4 | 0.0015 | 0.006 |
 | R21,R22 | 4.7kR | C23162 | basic | 2 | 0.0022 | 0.004 |
 | C42 | 100nF 16V | C1525 | basic | 1 | 0.0034 | 0.003 |
 | R20 | 22kR | C31850 | basic | 1 | 0.0031 | 0.003 |

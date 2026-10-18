@@ -24,7 +24,8 @@ rename = {'+5V_USB': '+5V_SYS', 'USB_LOCAL_D+': 'USB_D+', 'USB_LOCAL_D-': 'USB_D
 for c in d['components']:
     c['nets'] = {k: rename.get(v, v) for k, v in c['nets'].items()}
 
-# GPIO21 (former UART TX) receives battery PWM through R34; R33 is the host-side pull-up.
+# GPIO21 (former UART TX) went to the battery PWM input through R34 with R33 as pull-up; see the battery link
+# block below for what these parts do now.
 C['U1']['nets']['31'] = 'BAT_PWM_MCU'
 C['TP4'].update(value='BAT_PWM_MCU', nets={'1': 'BAT_PWM_MCU'})
 # OK button doubles as the BOOT button on GPIO9 (R2 pull-up); MCP23008 INT wakes GPIO2.
@@ -94,6 +95,28 @@ d['components'].append(dict(
           '7': 'GND', '8': '+3V2'},
     note='Unfitted. External e-paper adapter (DESPI-C02 order: BUSY, RES, D/C, CS, SCK, SDI, GND, 3.3V). '
          'Shares SPI, CS, DC and RESET with the TFT: fit one display.'))
+# Battery link (2026-10-11): the battery board now reports over I2C instead of PWM. Its J9 is pin 1 SDA,
+# pin 2 SCL, slave 0x2E, with its own 4.7k pull-ups to a 3.3 V rail that is off whenever its output is off.
+# J2 takes the same pin order and joins the sensor I2C bus through two pass FETs (Q2, Q3; source on the J2
+# side, so the body diode blocks when that side is unpowered). GPIO21, the old PWM input, is now the link
+# enable: R34 in series to the gates, R33 pulling them low so the link is off until firmware turns it on.
+# A switched-off battery board would otherwise pull the sensor bus down to about half the supply.
+C = {c['ref']: c for c in d['components']}
+C['J2'].update(value='BAT I2C / Dupont', nets={'1': 'BAT_SDA', '2': 'BAT_SCL'},
+               note='Battery board J9: pin 1 SDA, pin 2 SCL (3.3 V, pull-ups on the battery board, slave 0x2E). '
+                    'Straight female-female jumper; ground is shared through the USB-C link.')
+C['U1']['nets']['31'] = 'BAT_LINK_MCU'
+C['TP4'].update(value='BAT_LINK_MCU', nets={'1': 'BAT_LINK_MCU'})
+C['R34'].update(value='1kR', nets={'1': 'BAT_LINK_EN', '2': 'BAT_LINK_MCU'},
+                note='Battery I2C link enable from GPIO21 to the Q2/Q3 gates; limits the ROM boot-log edges.')
+C['R33'].update(value='100kR', nets={'1': 'BAT_LINK_EN', '2': 'GND'},
+                note='Holds the battery I2C link off until firmware enables it.')
+for ref, src, bus, sch in [('Q2', 'BAT_SDA', 'I2C_SDA', [545, 285]), ('Q3', 'BAT_SCL', 'I2C_SCL', [545, 330])]:
+    d['components'].append(dict(
+        ref=ref, lib='Transistor_FET:BSS138', value='BSS138', nets={'1': 'BAT_LINK_EN', '2': src, '3': bus},
+        sch=sch, xy=None, rot=0.0, side='back', dnp=False, fp='Package_TO_SOT_SMD:SOT-23',
+        mpn='BSS138LT1G', manufacturer='onsemi',
+        note='Battery I2C link pass FET: gate = link enable, source = J2 side, drain = sensor I2C bus.'))
 # Cheaper equivalents.
 C['U1'].update(value='ESP32-C3-MINI-1-H4X', mpn='ESP32-C3-MINI-1-H4X')
 # 2-layer layout: display lines leave the module's top edge in the same order as the TFT connector J5
@@ -133,7 +156,7 @@ C['D1'].update(manufacturer='TECH PUBLIC',
                # USBLC6 channels are identical; D- on I/O1 (1/6), D+ on I/O2 (3/4) lets the pair route uncrossed.
                nets={'1': 'USB_D-', '6': 'USB_D-', '3': 'USB_D+', '4': 'USB_D+', '2': 'GND', '5': '+5V_SYS'})
 LCSC = {'U1': 'C41349510', 'U4': 'C2681320', 'U5': 'C479074', 'U6': 'C479074', 'Q1': 'C20917', 'D1': 'C2827654',
-        'D2': 'C8598', 'L1': 'C83423', 'L2': 'C83423', 'J1': 'C49287211', 'J2': 'C32713268', 'J8': 'C32713268',
+        'D2': 'C8598', 'L1': 'C83423', 'L2': 'C83423', 'J1': 'C49287211', 'J2': 'C32713268', 'J8': 'C32713268', 'Q2': 'C82045', 'Q3': 'C82045',
         'J3': 'C51940119', 'J4': 'C51940118', 'J5': 'C3168738', 'SW1': 'C318884', 'SW2': 'C318884',
         'SW3': 'C318884', 'SW4': 'C431540', 'U7': 'C2862740'}
 BY_VALUE = {'10kR': 'C25804', '5.1kR': 'C23186', '22R': 'C23345', '100kR': 'C25803', '100R': 'C22775',
@@ -155,13 +178,13 @@ d['cost_basis'] = {'date': '2026-09-27', 'source': 'PCBParts JLC/LCSC catalogue 
 d['notes'] = [
     {'text': 'AQI MAIN / REV B - ENGINEERING PROTOTYPE', 'x': 12, 'y': 10, 'size': 2.4},
     {'text': 'USB-C J1 is the only power/data input (standalone or from battery board J7). '
-             'Battery % arrives as 100 Hz open-drain PWM on J2 (Dupont, 1=GND 2=BAT_PWM). '
+             'Battery board I2C on J2 (Dupont, 1=SDA 2=SCL, slave 0x2E) joins the sensor bus through Q2/Q3; GPIO21 enables the link. '
              'Buttons: LEFT GPIO8, OK GPIO9 (BOOT), RIGHT GPIO2. J8 (DNP) = external 5 V via D2. TFT top contact confirmed by user. J6 (DNP) = external e-paper adapter, DESPI-C02 pin order; fit one display. One PM module.',
      'x': 12, 'y': 17}]
 d['board_texts'][0]['text'] = 'AQI MAIN B'
-d['telemetry'] = {'gpio': 21, 'connector': 'J2 1x02 2.54mm', 'pins': {'1': 'GND', '2': 'BAT_PWM'},
-                  'pullup_ohms': 10000, 'series_ohms': 1000, 'frequency_hz': 100,
-                  'high_duty_range': [0.1, 0.9], 'source': 'devalopr/18650-USB-C-UPS integrated-power J9'}
+d['telemetry'] = {'interface': 'I2C', 'address': '0x2E', 'connector': 'J2 1x02 2.54mm',
+                  'pins': {'1': 'BAT_SDA', '2': 'BAT_SCL'}, 'bus': 'sensor I2C (GPIO0 SDA, GPIO1 SCL) through Q2/Q3',
+                  'link_enable_gpio': 21, 'source': 'devalopr/18650-USB-C-UPS integrated-power J9'}
 (out / 'design.json').write_text(json.dumps(d, indent=2) + '\n')
 Project(out / 'design.json').schematic()
 print('schematic regenerated:', len(d['components']), 'components')
