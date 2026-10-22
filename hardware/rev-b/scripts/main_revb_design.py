@@ -14,7 +14,7 @@ d = json.loads(src.read_text())
 C = {c['ref']: c for c in d['components']}
 
 # GH link, USB data mux, power mux and their helpers are gone: the battery board now forwards
-# power and USB data through its USB-C output into J1, and sends battery % as PWM.
+# power and USB data through its USB-C output into J1, and sends battery % over I2C (J2).
 removed = ['J2', 'U2', 'U3', 'Q1', 'Q2', 'Q4', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14',
            'C4', 'C5', 'C6', 'R24', '#FLG2']
 d['components'] = [c for c in d['components'] if c['ref'] not in removed]
@@ -95,6 +95,10 @@ d['components'].append(dict(
           '7': 'GND', '8': '+3V2'},
     note='Unfitted. External e-paper adapter (DESPI-C02 order: BUSY, RES, D/C, CS, SCK, SDI, GND, 3.3V). '
          'Shares SPI, CS, DC and RESET with the TFT: fit one display.'))
+# TPS22917 CT: the datasheet (SLVSDW8B, pin table and 9.3.2) wants the slew-rate capacitor from CT to VIN, not GND.
+C = {c['ref']: c for c in d['components']}
+C['C8'].update(nets={'1': 'MAIN_CT', '2': '+5V_SYS'},
+               note='U4 slew-rate capacitor, CT to VIN per the TPS22917 datasheet: about 4 ms turn-on at 5 V.')
 # Battery link (2026-10-11): the battery board now reports over I2C instead of PWM. Its J9 is pin 1 SDA,
 # pin 2 SCL, slave 0x2E, with its own 4.7k pull-ups to a 3.3 V rail that is off whenever its output is off.
 # J2 takes the same pin order and joins the sensor I2C bus through two pass FETs (Q2, Q3; source on the J2

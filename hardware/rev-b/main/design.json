@@ -630,7 +630,7 @@
       "value": "1nF 25V",
       "nets": {
         "1": "MAIN_CT",
-        "2": "GND"
+        "2": "+5V_SYS"
       },
       "sch": [
         185,
@@ -644,6 +644,7 @@
       "side": "back",
       "dnp": false,
       "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "note": "U4 slew-rate capacitor, CT to VIN per the TPS22917 datasheet: about 4 ms turn-on at 5 V.",
       "lcsc": "C1588"
     },
     {

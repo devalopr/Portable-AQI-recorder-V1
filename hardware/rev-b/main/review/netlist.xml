@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/devalopr/Documents/Projects/Portable-AQI-recorder/hardware/rev-b/main/AQI_Main.kicad_sch</source>
-    <date>2026-10-11T17:59:40</date>
+    <date>2026-10-18T12:11:04</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -159,7 +159,7 @@
         <field name="MPN"/>
         <field name="Manufacturer"/>
         <field name="LCSC">C1588</field>
-        <field name="Assembly note"/>
+        <field name="Assembly note">U4 slew-rate capacitor, CT to VIN per the TPS22917 datasheet: about 4 ms turn-on at 5 V.</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -168,7 +168,7 @@
       <property name="MPN" value=""/>
       <property name="Manufacturer" value=""/>
       <property name="LCSC" value="C1588"/>
-      <property name="Assembly note" value=""/>
+      <property name="Assembly note" value="U4 slew-rate capacitor, CT to VIN per the TPS22917 datasheet: about 4 ms turn-on at 5 V."/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="AQI_Main.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -2700,6 +2700,7 @@
     </net>
     <net code="5" name="+5V_SYS" class="Power,Default">
       <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
       <node ref="D1" pin="5" pinfunction="VBUS_5" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J1" pin="A4" pinfunction="VBUS_A4_B9_A4" pintype="passive"/>
@@ -2885,7 +2886,6 @@
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C42" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
-      <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="J1" pin="A1" pinfunction="GND_A1_B12_A1" pintype="power_in"/>

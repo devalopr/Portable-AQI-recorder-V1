@@ -80,7 +80,7 @@ The display SPI, CS, DC and reset are shared with the TFT, so **fit one display 
 
 ## Interface to the battery board
 
-- **USB-C J1 is the only power and data input.** It is the same SHOU HAN TYPE-C 16P L6.5 (LCSC C49287211) as the battery board's J1 and J7, using that board's footprint (checked against the maker's drawing) and 3D model. It is on the back, at x = 26.7 mm on the bottom edge (y = 76), with its mouth flush with the edge. That is about 11 mm nearer the centre than in Rev A. Plug it into the battery board's USB-C output J7, which carries 5 V plus USB data passed through from the battery board's input port. It can also plug straight into a computer or adapter.
+- **USB-C J1 is the only power and data input.** It is the same SHOU HAN TYPE-C 16P L6.5 (LCSC C49287211) as the battery board's J1 and J7, using that board's footprint (checked against the maker's drawing) and 3D model. It is on the back, at x = 26.7 mm on the bottom edge (y = 76). As the maker's drawing intends, the shell's front stands about 1 mm proud of the board edge (the 3D export puts it 1.1 mm out); allow for it in the enclosure. That is about 11 mm nearer the centre than in Rev A. Plug it into the battery board's USB-C output J7, which carries 5 V plus USB data passed through from the battery board's input port. It can also plug straight into a computer or adapter.
 - **J2: straight 2.54 mm Dupont header for the battery board's I²C** (hanxia HX PZ2.54-1x2P ZZ, LCSC C32713268), back side, bottom-right, pin 1 at (33.85, 72.1) mm. The pins stand up from the back, toward the battery board; nothing overhangs the edge. **Pin 1 = SDA, pin 2 = SCL**, the same order as the battery board's J9, so a straight female-female jumper works; the names are on the back silkscreen. There is no ground pin: ground is shared through the USB-C link.
   - The battery board is an I²C slave at **0x2E** with its own 4.7 kΩ pull-ups. It reports battery %, cell voltage and temperature, charging state and faults, and accepts a charge limit and charge rate. Register map: `battery_i2c.h` in [../../../firmware/lib/BatteryI2c](../../../firmware/lib/BatteryI2c/README.md), copied from the battery repo.
   - **Q2, Q3 (BSS138) switch the link.** J2's lines join the sensor I²C bus (GPIO0/1) only while GPIO21 is high: R34 (1 kΩ) drives the two gates and R33 (100 kΩ) holds them low. The battery board's pull-ups sit on a rail that is off whenever its output is off; connected directly they would pull the sensor bus down to about half the supply and stop the PM and CO₂ sensors. That happens, for example, when this board is plugged straight into a computer with the jumper still attached. The transistors' sources face J2, so their body diodes block when that side is unpowered.
@@ -98,6 +98,7 @@ The display SPI, CS, DC and reset are shared with the TFT, so **fit one display 
 
 | Part | Rev A | Rev B |
 |---|---|---|
+| C8 (load-switch slew rate) | CT to GND | CT to VIN, as the TPS22917 datasheet requires |
 | U5, U6 bucks | TPS62160 (MSOP-8) | Silergy SY8089A1AAC (SOT-23-5). The datasheet's optional feed-forward caps are omitted. |
 | Buttons | MCP23008 I2C expander + C&K KMR2 | Straight to GPIOs; XKB TS-1187A 5.1 mm switches. U9, C17, R23 and R25 removed. |
 | Backlight | STCS05A current sink (not stocked at JLC) | AO3400A low-side switch Q1 with R28 = 33 Ω 1206 (~55 mA at Vf 3.1 V). Still PWM-dimmable on GPIO3; the current is set by the resistor, not regulated. |
@@ -183,6 +184,8 @@ Two layers. Nearly every part is on the back, so the back carries most signals, 
 ## Checks (review/)
 
 - **Results:** ERC 0. DRC with schematic parity: 0 errors, 0 warnings, 0 unconnected, 0 parity issues.
+- **Pre-fabrication review:** [review/PRE-FAB-CHECKS.md](review/PRE-FAB-CHECKS.md) lists every check (datasheets per part, simulations, 3D collisions, Gerbers, power budget), the fixes it led to, and a bring-up procedure for the first boards.
+- **Order package:** [fab/](fab/), built by `../scripts/main_revb_fab.py`: `AQI_Main-gerbers.zip` (Gerbers and drill files), `jlc-bom.csv` and `jlc-cpl.csv` in JLC's column format. The placement file's rotations and centres are fitted to JLC's own footprints ([fab/placement-check.txt](fab/placement-check.txt)); still glance at the polarised parts in JLC's preview before paying.
 - **Exports:** `AQI_Main.pdf`, `netlist.xml`, `engineering-bom.csv`, `jlc-bom.csv`, `jlc-cpl.csv`, `COST.md`, `price-snapshot-2026-09-27.json`, `drc.json`, `erc.json`, layer SVGs and renders.
 - **3D renders:** `main-top.png`, `main-bottom.png` and the two angled views. They include the display panel and its flex.
 - `rev-a-baseline/` holds the untouched Rev A board and its `design.json` (the input to `main_revb_design.py`); `rev-b-4layer-80mm/` holds the 4-layer, 80 mm Rev B that the 2-layer layout starts from.
@@ -202,6 +205,7 @@ Needs KiCad 10, a Java 25+ runtime (Homebrew `openjdk`) and Freerouting 2.4.1 (`
    5. **Sync:** writes positions back to `design.json`.
    6. **DRC.**
 4. `main_revb_cost.py` recomputes `review/COST.md`. It picks up the layer count and board size from the board.
+5. `main_revb_fab.py` builds the JLCPCB order package in `fab/` (Gerbers, drill files, zip, BOM, placement file). It fits JLC's EasyEDA footprints, cached in `lib/jlc-footprints.json`, onto the board pads to get each part's JLC rotation and centre; `--fetch` refreshes the cache after a part change.
 
 Freerouting's result depends on its input, so a rerun after any change gives a different board, and the finisher may need a hand. The 4-layer scripts (`main_revb_board.py`, `main_revb_layout.py`) built the frozen 80 mm baseline; they are kept for reference and no longer match the current schematic.
 
